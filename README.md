@@ -63,7 +63,9 @@ Pin `v1.1.0` for anything you care about. Pull requests also publish `pr-N` for 
 Renovate tracks the Alpine base image, pinned APK packages, s6-overlay releases,
 GitHub Actions, and the Python dependencies in requirements.txt. The image uses
 Alpine's Python packages; requirements.txt supports local Python development.
-APK updates are grouped so Samba packages move together.
+APK updates are grouped so Samba packages move together. s6-overlay uses loose
+versioning to compare all four version components and retain unprefixed values
+in the Dockerfile.
 
 APK lookups use the Alpine release branch configured in renovate.json, with
 main and community repositories. When upgrading the base image to another Alpine

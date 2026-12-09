@@ -32,6 +32,15 @@
         "minor"
       ],
       "automerge": false
+    },
+    {
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "just-containers/s6-overlay"
+      ],
+      "versioning": "loose"
     }
   ]
 }
