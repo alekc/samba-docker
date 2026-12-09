@@ -57,3 +57,23 @@ Every tag below is produced by the same release build, so they are all immutable
 * `v1.1.0`: one exact release, never moves
 
 Pin `v1.1.0` for anything you care about. Pull requests also publish `pr-N` for testing, but those are mutable and are cleaned up when the PR closes.
+
+## Dependency updates
+
+Renovate tracks the Alpine base image, pinned APK packages, s6-overlay releases,
+GitHub Actions, and the Python dependencies in requirements.txt. The image uses
+Alpine's Python packages; requirements.txt supports local Python development.
+APK updates are grouped so Samba packages move together. s6-overlay uses loose
+versioning to compare all four version components and retain unprefixed values
+in the Dockerfile.
+
+APK lookups use the Alpine release branch configured in renovate.json, with
+main and community repositories. When upgrading the base image to another Alpine
+minor release, update that registry URL's branch in the same PR and refresh the
+APK pins against the new release. CI rejects a branch mismatch. Alpine minor and
+major updates require manual merging; they do not inherit preset automerge.
+The registry lookup uses x86_64; release builds also target arm64, so verify both
+architectures before releasing updated packages.
+
+Run `python3 tests/test_dependency_tracking.py` to check the branch alignment.
+Pinned dependencies are updated through PRs; no scheduled image rebuild is needed.
