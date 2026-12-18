@@ -1,4 +1,4 @@
-FROM alpine:3.24.4
+FROM alpine:3.25.1
 
 # renovate: datasource=github-releases depName=just-containers/s6-overlay
 ENV S6_OVERLAY_VERSION="3.2.3.2"
